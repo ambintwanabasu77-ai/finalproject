@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome - Login</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Modern Professional Light Theme */
+        :root {
+            /* Color Palette */
+            --color-bg-primary: #f8f9fa; /* Off-white background */
+            --color-bg-secondary: #ffffff; /* Pure white card */
+            --color-text-primary: #343a40; /* Dark text */
+            --color-text-secondary: #6c757d; /* Muted gray hint text */
+            --color-border: #e9ecef; /* Very light gray border */
+            --color-accent: #007bff; /* Primary Blue (or use #00bcd4 if sticking to the previous Teal) */
+            --color-accent-hover: #0056b3;
+            --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.05); /* Soft, pronounced shadow */
+            --font-family-base: 'Inter', sans-serif;
+        }
+
+        body {
+            font-family: var(--font-family-base);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background-color: var(--color-bg-primary); 
+            color: var(--color-text-primary);
+        }
+
+        /* --- Container (Card) Styling --- */
+        .container {
+            background-color: var(--color-bg-secondary); 
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: var(--shadow-soft); 
+            width: 100%;
+            max-width: 380px; /* Slimmer for focus */
+            text-align: center;
+            border: 1px solid var(--color-border);
+        }
+
+        /* --- Typography --- */
+        h1 {
+            color: var(--color-text-primary);
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        .subtitle {
+            color: var(--color-text-secondary);
+            margin-bottom: 30px;
+            font-size: 1rem;
+            font-weight: 300;
+        }
+        label {
+            display: block;
+            text-align: left;
+            margin-bottom: 5px;
+            font-weight: 500;
+            font-size: 0.9rem;
+            color: var(--color-text-primary);
+        }
+
+        /* --- Input Fields --- */
+        input[type="text"],
+        input[type="password"] {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--color-border);
+            border-radius: 6px;
+            box-sizing: border-box;
+            margin-bottom: 20px;
+            background-color: var(--color-bg-primary); /* Light gray background for contrast */
+            color: var(--color-text-primary);
+            font-size: 1rem;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        input[type="text"]:focus,
+        input[type="password"]:focus {
+            border-color: var(--color-accent);
+            box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1); 
+            outline: none;
+            background-color: var(--color-bg-secondary);
+        }
+
+        /* --- Action Button --- */
+        input[type="button"] {
+            background-color: var(--color-accent); 
+            color: #ffffff;
+            padding: 14px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: background-color 0.3s;
+            width: 100%;
+            margin-top: 10px;
+        }
+        input[type="button"]:hover {
+            background-color: var(--color-accent-hover);
+        }
+
+        /* --- Links/Footer --- */
+        .auth-links {
+            margin-top: 25px;
+            padding-top: 25px;
+            border-top: 1px solid var(--color-border);
+        }
+        .auth-links a {
+            color: var(--color-accent);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            margin: 0 10px;
+        }
+        .auth-links a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Welcome Back</h1>
+        <p class="subtitle">Please log in to access your file storage.</p>
+
+        <form onsubmit="return false;">
+            <label for="username">Username / Email:</label>
+            <input type="text" id="username" placeholder="Enter your username or email" required>
+
+            <label for="password">Password:</label>
+            <input type="password" id="password" placeholder="Enter your password" required>
+
+            <input type="button" value="Sign In" onclick="login()">
+        </form>
+
+        <div class="auth-links">
+            <a href="signup.html">Need an account? Sign Up</a>
+        </div>
+    </div>
+    
+    <script>
+        function login() {
+            // Placeholder function - replace with your actual login logic
+            const user = document.getElementById('username').value;
+            const pass = document.getElementById('password').value;
+            
+            if (user && pass) {
+                alert('Attempting to log in as: ' + user);
+                // In a real application, you would make an API call here.
+                // window.location.href = 'dashboard.html';
+            } else {
+                alert('Please enter both username and password.');
+            }
+        }
+    </script>
+</body>
+</html>

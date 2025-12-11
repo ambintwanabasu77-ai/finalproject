@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3. File Upload</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Dark, Sleek, and Professional Theme Styles */
+        :root {
+            /* Color Palette */
+            --color-bg-primary: #121212; /* Very dark background */
+            --color-bg-secondary: #1e1e1e; /* Darker card background */
+            --color-text-primary: #f8f9fa; /* Light text for readability */
+            --color-text-secondary: #adb5bd; /* Muted light gray hint text */
+            --color-border: #343a40; /* Dark gray border */
+            --color-accent: #00bcd4; /* Cyan/Teal for a modern accent */
+            --color-accent-hover: #0097a7;
+            --color-error: #ff6b6b; /* Soft red for errors */
+            --color-success: #48bb78; /* Green for success */
+            --shadow-subtle: 0 4px 6px rgba(0, 0, 0, 0.4); /* Deeper shadow for dark mode contrast */
+            --font-family-base: 'Inter', sans-serif;
+        }
+
+        body {
+            font-family: var(--font-family-base);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center; /* Center vertically */
+            min-height: 100vh;
+            margin: 0;
+            background-color: var(--color-bg-primary); 
+            padding: 50px 20px;
+            color: var(--color-text-primary);
+        }
+
+        /* --- Container (Card) Styling --- */
+        .container {
+            background-color: var(--color-bg-secondary); 
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: var(--shadow-subtle); 
+            width: 100%;
+            max-width: 450px; /* Slightly narrower for focus */
+            text-align: left;
+            border: 1px solid var(--color-border);
+        }
+
+        /* --- Typography --- */
+        h1 {
+            color: var(--color-accent);
+            margin-bottom: 5px;
+            font-size: 2em;
+            font-weight: 700;
+            border-bottom: 2px solid var(--color-border);
+            padding-bottom: 10px;
+        }
+        p {
+            color: var(--color-text-secondary);
+            margin-top: 10px;
+            margin-bottom: 30px;
+            font-size: 1em;
+            line-height: 1.5;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--color-text-primary);
+            font-size: 0.95em;
+        }
+
+        /* --- Input Fields & Text Area --- */
+        input[type="text"] {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--color-border);
+            border-radius: 6px;
+            box-sizing: border-box;
+            margin-bottom: 20px;
+            background-color: #2a2a2a; /* Slightly lighter dark background for contrast */
+            color: var(--color-text-primary); 
+            font-size: 1em;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        input[type="text"]:focus {
+            border-color: var(--color-accent);
+            box-shadow: 0 0 0 3px rgba(0, 188, 212, 0.3); /* Focus ring with accent color */
+            outline: none;
+        }
+
+        /* File Input Styling (Making it look better in dark mode) */
+        input[type="file"] {
+            border: 1px solid var(--color-border);
+            background-color: #2a2a2a;
+            border-radius: 6px;
+            padding: 8px 10px;
+            margin-bottom: 20px;
+        }
+
+        /* --- Radio Buttons --- */
+        .access-options {
+            margin-bottom: 30px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px;
+        }
+        .access-options label {
+            display: inline-flex;
+            align-items: center;
+            font-weight: 400;
+            font-size: 0.9em;
+            color: var(--color-text-secondary);
+            cursor: pointer;
+            margin-bottom: 0; /* Override default label margin */
+        }
+        .access-options input[type="radio"] {
+            /* Customizing the radio button appearance */
+            appearance: none;
+            width: 16px;
+            height: 16px;
+            border: 2px solid var(--color-text-secondary);
+            border-radius: 50%;
+            margin-right: 8px;
+            transition: border-color 0.3s, background-color 0.3s;
+            position: relative;
+            cursor: pointer;
+        }
+        .access-options input[type="radio"]:checked {
+            border-color: var(--color-accent);
+            background-color: var(--color-accent);
+        }
+        .access-options input[type="radio"]:checked::after {
+            content: '';
+            position: absolute;
+            top: 4px;
+            left: 4px;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--color-bg-secondary); /* Center dot */
+        }
+        
+        /* --- Action Button --- */
+        input[type="button"] {
+            background-color: var(--color-accent); 
+            color: var(--color-bg-primary); /* Dark text on bright accent */
+            padding: 15px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1.1em;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            transition: background-color 0.3s, transform 0.1s;
+            width: 100%;
+            margin-top: 10px;
+        }
+        input[type="button"]:hover {
+            background-color: var(--color-accent-hover);
+        }
+        input[type="button"]:active {
+            transform: scale(0.99);
+        }
+
+        /* --- Navigation Links --- */
+        .nav-links {
+            margin-top: 30px;
+            padding-top: 25px;
+            border-top: 1px dashed var(--color-border); /* Dashed separator for subtle look */
+            text-align: center;
+            display: flex;
+            justify-content: space-around;
+        }
+        .nav-links a {
+            color: var(--color-accent);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9em;
+            padding: 5px 10px;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+        .nav-links a:hover {
+            text-decoration: none;
+            background-color: rgba(0, 188, 212, 0.1); /* Subtle hover background */
+        }
+
+        /* --- Status Message --- */
+        .message {
+            color: var(--color-error);
+            font-weight: 500;
+            margin-top: 15px;
+            font-size: 0.9em;
+            background-color: rgba(255, 107, 107, 0.1);
+            padding: 10px;
+            border-radius: 4px;
+            border-left: 3px solid var(--color-error);
+        }
+        .message.success {
+            color: var(--color-success);
+            background-color: rgba(72, 187, 120, 0.1);
+            border-left-color: var(--color-success);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>File Upload</h1>
+        <p>Welcome, User! Select a file to upload.</p>
+        
+        <label for="fileInput">Select File:</label>
+        <input type="file" id="fileInput" name="userFile">
+        
+        <label for="filename">File Name:</label>
+        <input type="text" id="filename" placeholder="Write your file name">
+        
+        <label>Access Permission:</label>
+        <div class="access-options">
+            <input type="radio" id="public" name="access" value="public" checked>
+            <label for="public">Public (Visible to anyone)</label>
+            
+            <input type="radio" id="private" name="access" value="private">
+            <label for="private">Private (Only visible to you)</label>
+        </div>
+        
+        <input type="button" value="Upload File" onclick="uploadfile()">
+        <p class="message" id="statusMessage"></p>
+        
+        <div class="nav-links">
+            <a href="view.html">View Files</a> 
+            <a href="logout.html">Logout</a>
+        </div>
+    </div>
+    <script>
+        // The JavaScript logic remains completely unchanged as requested
+        const message = document.getElementById('statusMessage');
+
+        const uploadfile = async () => {
+            const token = JSON.parse(localStorage.getItem('accessToken'))
+            let filename = document.querySelector('#filename').value
+            let file = document.querySelector('#fileInput').files[0];
+            
+            // Clear previous message and styles
+            message.innerHTML = '';
+            message.classList.remove('success'); 
+            
+            if(!file) {
+                message.innerHTML = 'No file to upload';
+                return;
+            }
+
+            const privacy = document.querySelector('input[name="access"]:checked').value;
+            const filetype = file.type
+
+            if(filetype==='application/pdf') {
+                filename = `${filename || 'document'}.pdf` 
+            } else if(filetype === 'video/mp4') {
+                filename = `${filename || 'video'}.mp4` 
+            } else {
+                message.innerHTML = 'File must be either pdf of mp4'
+                return;
+            }
+            
+            let formData = new FormData();
+            formData.append('media', file);
+
+            console.log(filename)
+
+            try{     
+                const res = await fetch(`/api/upload?name=${filename}&privacy=${privacy}`, {
+                    method: 'POST',
+                    headers: {
+                        "Authorization": `Bearer ${token}`
+                    },
+                    body: formData
+                })
+                
+                const data = await res.json()
+                
+                if (res.ok) {
+                    message.innerHTML = 'File uploaded successfully!';
+                    message.classList.add('success');
+                } else {
+                    message.innerHTML = data.message || 'File upload failed.';
+                }
+            }
+            catch(err) {
+                console.error(err);
+                message.innerHTML = 'Something went wrong with the network request.'
+            }
+        }
+    </script>
+</body>
+</html>

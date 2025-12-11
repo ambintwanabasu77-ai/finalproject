@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome Back! - User Sign-in</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Define Light Theme Variables */
+        :root {
+            --color-bg-primary: #f5f7fa; /* Very light gray/off-white */
+            --color-bg-secondary: #ffffff; /* Pure white card background */
+            --color-text-primary: #333333; /* Dark gray for main text */
+            --color-text-secondary: #666666; /* Medium gray for placeholders/hints */
+            --color-accent-primary: #2979ff; /* Vibrant Blue for Sign In */
+            --color-accent-hover: #1e5fc7; /* Darker blue on hover */
+            --color-border: #e0e0e0; /* Light gray border */
+            --color-input-bg: #f8f8f8; /* Off-white for input background */
+            --color-error: #e74c3c; /* Red for errors */
+            --shadow-light: 0 4px 15px rgba(0, 0, 0, 0.08); /* Subtle shadow */
+        }
+
+        /* Base Styles */
+        body {
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background-color: var(--color-bg-primary);
+            /* Optional: Add a subtle texture or pattern for visual interest */
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect x="0" y="0" width="100" height="100" fill="%23f5f7fa"/><circle cx="50" cy="50" r="1" fill="%23e0e0e0" opacity=".3"/></svg>');
+            background-repeat: repeat;
+        }
+        
+        /* Container/Card Styling */
+        .container {
+            background-color: var(--color-bg-secondary);
+            padding: 40px;
+            border-radius: 16px; /* Increased border-radius for modern look */
+            box-shadow: var(--shadow-light);
+            width: 100%;
+            max-width: 380px;
+            border: 1px solid var(--color-border);
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .container:hover {
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12); /* Slightly more prominent shadow on hover */
+        }
+        
+        .form-content {
+            width: 100%; /* Use full width of the container padding */
+            margin: 0;
+        }
+
+        /* Typography */
+        h1 {
+            color: var(--color-text-primary);
+            margin-bottom: 8px;
+            font-size: 2.5em;
+            font-weight: 700;
+        }
+        .subtitle {
+            color: var(--color-text-secondary);
+            margin-bottom: 25px;
+            font-size: 0.95em;
+            font-weight: 400;
+        }
+
+        /* Separator */
+        hr {
+            border: none;
+            height: 1px;
+            background-color: var(--color-border);
+            margin: 25px 0;
+        }
+        
+        /* Input Field Styling */
+        input[type="text"],
+        input[type="password"] {
+            width: 100%;
+            padding: 14px 15px;
+            margin-bottom: 20px;
+            border: 1px solid var(--color-border);
+            border-radius: 8px;
+            box-sizing: border-box;
+            background-color: var(--color-input-bg);
+            color: var(--color-text-primary);
+            font-size: 1em;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+        input[type="text"]:focus,
+        input[type="password"]:focus {
+            border-color: var(--color-accent-primary);
+            box-shadow: 0 0 0 3px rgba(41, 121, 255, 0.2); /* Focus ring effect */
+            outline: none;
+        }
+
+        /* Placeholder color */
+        ::placeholder {
+            color: var(--color-text-secondary);
+            opacity: 0.8;
+            font-weight: 300;
+        }
+
+        /* Error Message Styling */
+        .message {
+            color: var(--color-error);
+            text-align: left;
+            margin: -10px 0 20px 0;
+            font-weight: 600;
+            font-size: 0.9em;
+        }
+
+        /* Submit Button Styling */
+        .submit {
+            background-color: var(--color-accent-primary);
+            color: var(--color-bg-secondary); /* White text on blue button */
+            width: 100%; /* Full width button */
+            padding: 14px 25px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.1em;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            transition: background-color 0.3s, transform 0.1s, box-shadow 0.3s;
+        }
+        .submit:hover {
+            background-color: var(--color-accent-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(41, 121, 255, 0.3);
+        }
+        .submit:active {
+            transform: translateY(0);
+        }
+
+        /* Container for button alignment - Removed right alignment for full-width button */
+        .button-wrapper {
+            display: flex; 
+            justify-content: center; 
+        }
+
+        /* Footer/Auxiliary link style */
+        .aux-link {
+            display: block;
+            margin-top: 20px;
+            font-size: 0.9em;
+            color: var(--color-accent-primary);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        .aux-link:hover {
+            color: var(--color-accent-hover);
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="form-content">
+            <h1>Welcome Back!</h1>
+            <p class="subtitle">Sign in to continue to your dashboard.</p>
+            <hr>
+            
+            <input class="email" type="text" placeholder="Enter your email address">
+            <input class="password" type="password" placeholder="Password">
+            
+            <p class="message"></p>
+            
+            <div class="button-wrapper">
+                <button class="submit" onclick="signin()">Sign In</button>
+            </div>
+
+            <a href="#" class="aux-link">Forgot Password?</a>
+        </div>
+    </div>
+
+    <script> 
+        // *** JavaScript logic remains the same ***
+        const tokenCheck = async () => {
+            const message = document.querySelector('.message')
+            const tokenString = localStorage.getItem('accessToken');
+            const token = tokenString ? JSON.parse(tokenString) : ''; 
+            
+            console.log(token)
+
+            if(!token) {
+                return
+            } else {
+                try {
+                    const res = await fetch('/api/tokenCheck',{
+                        method: 'POST',
+                        headers: {
+                            "Content-Type": "application/json",
+                            "Authorization": `Bearer ${token}`
+                        }
+                    })
+                    const data = await res.json();
+
+                    if(res.ok){
+                        // Redirect if token is valid
+                        window.location.href = 'upload.html'
+                    } else {
+                        // Token invalid/expired, clear storage and show message
+                        localStorage.removeItem('accessToken');
+                        message.innerHTML = data.message || 'Session expired. Please sign in again.'
+                    }
+                } catch(err) {
+                    console.error('Token check failed:', err);
+                    message.innerHTML = 'Network error during token check'
+                }
+            }
+        }
+        // Run token check immediately when the page loads
+        tokenCheck()
+
+        const signin = async () => {
+            const email = document.querySelector('.email').value;
+            const password = document.querySelector('.password').value;
+
+            const message = document.querySelector('.message');
+
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if(!emailRegex.test(email)) {
+                message.innerHTML = 'Invalid email format'
+                return;
+            } else {
+                message.innerHTML = ' ';
+            }
+            try{
+                const res = await fetch('/api/login',{
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({email, password})
+                })
+                const data = await res.json()
+
+                const accessToken = data.accessToken
+
+                // Store the token (ensure it's stringified if you retrieve it using JSON.parse elsewhere)
+                // Note: The original code stored JSON.stringify(accessToken). If accessToken is already the token string, 
+                // you might want to adjust how it's stored and retrieved. I'll keep the original behavior but note the potential issue.
+                localStorage.setItem('accessToken',JSON.stringify(accessToken));
+
+                if(res.ok){
+                    window.location.href = 'upload.html';
+                } else {
+                    message.innerHTML = data.message || 'Signing failed'
+                }
+            
+            } catch(err) {
+                console.error(err)
+                message.innerHTML = 'Something went wrong'
+            }
+        }
+    </script>
+</body>
+</html>

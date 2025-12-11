@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Landing Page - Login/Register</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* Define Vibrant Glassmorphism Light Theme Variables */
+        :root {
+            /* Background Gradient Colors */
+            --color-bg-start: #e0f7fa; /* Pale Cyan */
+            --color-bg-end: #fce4ec; /* Pale Pink */
+
+            /* Glass Container Base Colors */
+            --color-bg-glass: rgba(255, 255, 255, 0.6); /* Semi-transparent White */
+            --color-border-glass: rgba(255, 255, 255, 0.3);
+
+            /* Text Colors */
+            --color-text-primary: #333333; 
+            --color-text-secondary: #777777;
+            --color-input-bg: rgba(255, 255, 255, 0.8);
+            
+            /* Specific Accent Colors */
+            --color-register: #4caf50;    /* Emerald Green for Register */
+            --color-signin: #2196f3;     /* Bright Blue for Sign In */
+            --color-register-hover: #43a047;
+            --color-signin-hover: #1e88e5;
+
+            /* Glass Effect Blur & Shadow */
+            --glass-blur: 15px;
+            --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+        }
+
+        /* Reset and Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: var(--color-text-primary);
+            
+            /* Apply Background Gradient */
+            background: linear-gradient(135deg, var(--color-bg-start) 0%, var(--color-bg-end) 100%);
+            overflow: hidden; /* Prevent gradient from causing scrollbar */
+        }
+
+        /* Container Styling (Glassmorphism Effect) */
+        .container {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            
+            /* Glassmorphism Properties */
+            background: var(--color-bg-glass);
+            box-shadow: var(--glass-shadow);
+            backdrop-filter: blur(var(--glass-blur));
+            -webkit-backdrop-filter: blur(var(--glass-blur)); /* For compatibility */
+            border-radius: 20px; /* More rounded for Glassmorphism */
+            border: 1px solid var(--color-border-glass); /* Subtle white border */
+
+            padding: 50px 40px;
+            height: auto;
+            width: 100%;
+            max-width: 450px;
+            text-align: center;
+        }
+        
+        h1 {
+            font-size: 2.8em;
+            font-weight: 800;
+            margin-bottom: 5px;
+            color: var(--color-text-primary);
+        }
+        .tagline {
+            font-size: 1.1em;
+            color: var(--color-text-secondary);
+            font-weight: 400;
+            margin-bottom: 30px;
+        }
+
+        /* Horizontal Rule Styling */
+        hr {
+            border: 0;
+            height: 1px;
+            background-color: var(--color-border-glass); /* Use a glass border for consistency */
+            width: 80%; 
+            margin: 30px 0;
+        }
+
+        /* Input Field Styling (Slightly transparent white) */
+        input {
+            width: 100%;
+            padding: 14px;
+            margin: 5px 0 15px 0;
+            font-size: 1.1em;
+            border: 1px solid var(--color-border-glass);
+            border-radius: 8px;
+            background-color: var(--color-input-bg);
+            color: var(--color-text-primary);
+            transition: border-color 0.3s;
+        }
+        input:focus {
+            border-color: var(--color-signin); /* Accent color on focus */
+            outline: none;
+        }
+        /* Placeholder text color */
+        ::placeholder {
+            color: var(--color-text-secondary);
+            opacity: 0.8;
+            font-weight: 400;
+        }
+
+        /* Button Styling */
+        .btn-register, 
+        .btn-signin, 
+        .submit {
+            text-decoration: none;
+            font-weight: 700;
+            border: none;
+            padding: 14px 30px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.2s, box-shadow 0.3s;
+            color: white; /* White text on colored buttons */
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Landing Page Specific Button Wrapper */
+        .button-group {
+            display: flex;
+            gap: 20px; /* Use gap for spacing */
+            margin-top: 15px;
+        }
+
+        /* Landing Page Specific Buttons */
+        .btn-register {
+            background-color: var(--color-register);
+            font-size: 1.1em;
+        }
+        .btn-register:hover {
+            background-color: var(--color-register-hover);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(76, 175, 80, 0.4);
+        }
+
+        .btn-signin {
+            background-color: var(--color-signin);
+            font-size: 1.1em;
+        }
+        .btn-signin:hover {
+            background-color: var(--color-signin-hover);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(33, 150, 243, 0.4);
+        }
+
+        /* Submit Button (Used in Sign-in/Register forms) */
+        /* This style block will need to be applied with a specific color class 
+           when this CSS is used in the actual sign-in or register HTML. */
+        .submit {
+            font-size: 1em;
+            width: 100%;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Welcome</h1>
+        <p class="tagline">The future of application design is here.</p>
+        
+        <hr>
+
+        <div style="margin-bottom: 25px;">
+            <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="var(--color-text-primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+                <path d="M2 17l10 5 10-5"></path>
+                <path d="M2 12l10 5 10-5"></path>
+            </svg>
+        </div>
+
+        <div class="button-group">
+            <a href="register.html" class="btn-register">Register Now</a>
+            <a href="signin.html" class="btn-signin">Sign In</a>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>4. View Files</title>
+    <style>
+        /* Define Dark Theme Variables */
+        :root {
+            --color-bg-primary: #1e1e1e;
+            --color-bg-secondary: #252526;
+            --color-text-primary: #f0f0f0;
+            --color-text-secondary: #bbbbbb;
+            --color-border: #444444;
+            --color-table-header: #333333;
+            --color-link: #007acc;
+            --color-button-download: #007bff; /* Primary Blue */
+            --color-button-download-hover: #0056b3;
+            --color-button-delete: #dc3545; /* Danger Red */
+            --color-button-delete-hover: #c82333;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background-color: var(--color-bg-primary); /* Dark background */
+            padding: 50px 0;
+            color: var(--color-text-primary);
+        }
+        .container {
+            background-color: var(--color-bg-secondary);
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+            width: 100%;
+            max-width: 800px;
+            text-align: left;
+            border: 1px solid var(--color-border);
+        }
+        h1 {
+            color: var(--color-text-primary);
+            margin-bottom: 10px;
+            font-size: 2em;
+        }
+        p {
+            color: var(--color-text-secondary);
+            margin-bottom: 25px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 30px;
+        }
+        th, td {
+            border: 1px solid var(--color-border);
+            padding: 12px;
+            text-align: left;
+            color: var(--color-text-primary); /* Ensure text is light */
+        }
+        th {
+            background-color: var(--color-table-header); /* Slightly darker header */
+            color: var(--color-text-primary);
+            font-weight: 700;
+        }
+        /* Zebra striping for readability in dark mode */
+        tbody tr:nth-child(odd) {
+            background-color: #2a2a2a; 
+        }
+        tbody tr:hover {
+            background-color: #383838;
+        }
+
+        input[type="button"], button {
+            padding: 8px 15px;
+            margin-right: 5px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.9em;
+            font-weight: 600;
+            transition: background-color 0.3s;
+            color: white; /* Default button text color */
+        }
+        
+        /* Download Button Styles */
+        input[value="Download"], .btn-download {
+            background-color: var(--color-button-download);
+        }
+        input[value="Download"]:hover, .btn-download:hover {
+            background-color: var(--color-button-download-hover);
+        }
+        
+        /* Delete Button Styles */
+        input[value="Delete"], .btn-delete {
+            background-color: var(--color-button-delete);
+        }
+        input[value="Delete"]:hover, .btn-delete:hover {
+            background-color: var(--color-button-delete-hover);
+        }
+        
+        /* Navigation Links */
+        .nav-links {
+            text-align: center;
+        }
+        .nav-links a {
+            color: var(--color-link);
+            text-decoration: none;
+            margin: 0 10px;
+            font-weight: 600;
+        }
+        .nav-links a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📁 Your Uploaded Files</h1>
+        <p>Below is a list of your files. Use the controls to manage them.</p>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th>File Name</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody class="viewTable">
+                </tbody>
+        </table>
+        
+        <div class="nav-links">
+            <a href="upload.html">Upload New File</a> | <a href="logout.html">Logout</a>
+        </div>
+    </div>
+    <script>
+        // Note: I removed the static example rows in the HTML as the JS populates them.
+        
+        const loadfiles = async () => {
+            // Retrieve token from storage for authenticated request (assuming user is logged in)
+            const tokenString = localStorage.getItem('accessToken');
+            const token = tokenString ? JSON.parse(tokenString) : ''; 
+
+            let viewHTML = '';
+            
+            try {
+                // Assuming you need the token to load the current user's files
+                const res = await fetch(`/api/public-file`, {
+                    headers: {
+                        "Authorization": `Bearer ${token}`
+                    }
+                });
+                const data = await res.json();
+
+                if (res.ok && data.files && data.files.length > 0) {
+                    data.files.forEach(element => {
+                        viewHTML += `<tr>
+                            <td>${element}</td>
+                            <td>
+                                <button class="btn-delete" data-file-name="${element}" onclick="deleteFile('${element}')">Delete</button>
+                                <button class="btn-download" data-file-name="${element}" onclick="downloadFile('${element}')">Download</button>
+                            </td>
+                        </tr>`;
+                    });
+                } else if (res.ok && data.files.length === 0) {
+                     viewHTML = `<tr><td colspan="2" style="text-align: center;">No files found. Start uploading!</td></tr>`;
+                } else {
+                    viewHTML = `<tr><td colspan="2" style="text-align: center; color: var(--color-button-delete);">Error loading files: ${data.message || 'Check connection'}</td></tr>`;
+                }
+            } catch (err) {
+                console.error('Fetch error:', err);
+                viewHTML = `<tr><td colspan="2" style="text-align: center; color: var(--color-button-delete);">Network or Server Error.</td></tr>`;
+            }
+
+            document.querySelector('.viewTable').innerHTML = viewHTML;
+            // Removed console.log for querySelectorAll as it's typically for debugging.
+        }
+
+        // Placeholder functions for Delete and Download to make the buttons clickable
+        const deleteFile = (fileName) => {
+            alert(`Delete action requested for: ${fileName}`);
+            // Implement fetch('/api/delete-file?name=' + fileName, {method: 'DELETE', ...})
+        }
+        const downloadFile = (fileName) => {
+            alert(`Download action requested for: ${fileName}`);
+            // Implement window.location.href = '/api/download-file?name=' + fileName
+        }
+        
+        loadfiles();
+    </script>
+</body>
+</html>
